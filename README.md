@@ -56,3 +56,4 @@ En el ciclo de vida del desarrollo de software (**SDLC**) se debe incorporar la 
 
 > No son excluyentes: TDD y BDD siguen siendo la red de seguridad (los tests), SDD define la intención que la IA implementa, y AI-DLC integra todo dentro de un proceso completo.
 
+![Mapa generado por skill](mapa_resultado.svg)
