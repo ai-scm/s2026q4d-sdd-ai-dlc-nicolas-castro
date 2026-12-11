@@ -1,0 +1,165 @@
+:root {
+  --colorText: #1f2933;
+  --colorMuted: #52606d;
+  --colorPrimary: #1d4ed8;
+  --colorBorder: #cbd2d9;
+  --colorError: #b91c1c;
+  --colorSuccess: #047857;
+  --colorBackground: #f5f7fa;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--colorText);
+  background: var(--colorBackground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1.5rem 1rem;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--colorBorder);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+p {
+  color: var(--colorMuted);
+  line-height: 1.5;
+}
+
+a {
+  color: var(--colorPrimary);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--colorPrimary);
+  outline-offset: 2px;
+}
+
+.navList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.navList a {
+  display: block;
+  padding: 1rem;
+  border: 1px solid var(--colorBorder);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.field {
+  margin-bottom: 1rem;
+  border: 0;
+  padding: 0;
+}
+
+label,
+legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--colorMuted);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+  border: 1px solid var(--colorBorder);
+  border-radius: 0.4rem;
+}
+
+textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.ratingOptions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.ratingOptions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 400;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--colorBorder);
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.hasError input,
+.hasError textarea,
+.hasError .ratingOptions label {
+  border-color: var(--colorError);
+}
+
+.fieldError {
+  color: var(--colorError);
+  font-size: 0.9rem;
+  margin: 0.3rem 0 0;
+  min-height: 1em;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--colorPrimary);
+  border: 0;
+  border-radius: 0.4rem;
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.formMessage {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.formMessage.success {
+  color: var(--colorSuccess);
+}
+
+.formMessage.error {
+  color: var(--colorError);
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: 1.5rem;
+}

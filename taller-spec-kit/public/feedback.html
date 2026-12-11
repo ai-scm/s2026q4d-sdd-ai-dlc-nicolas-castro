@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback del taller</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>¿Qué te pareció el taller?</h1>
+    <p>Tu respuesta es anónima.</p>
+
+    <form id="feedbackForm" novalidate>
+      <fieldset class="field" data-field="rating" aria-describedby="ratingError">
+        <legend>Calificación (1 = muy mala, 5 = excelente)</legend>
+        <div class="ratingOptions">
+          <label><input type="radio" name="rating" value="1" required> 1</label>
+          <label><input type="radio" name="rating" value="2"> 2</label>
+          <label><input type="radio" name="rating" value="3"> 3</label>
+          <label><input type="radio" name="rating" value="4"> 4</label>
+          <label><input type="radio" name="rating" value="5"> 5</label>
+        </div>
+        <p class="fieldError" id="ratingError"></p>
+      </fieldset>
+
+      <div class="field" data-field="comment">
+        <label for="comment">Comentario <span class="optional">(opcional)</span></label>
+        <textarea id="comment" name="comment" maxlength="1000" aria-describedby="commentError"></textarea>
+        <p class="fieldError" id="commentError"></p>
+      </div>
+
+      <button type="submit">Enviar feedback</button>
+      <p class="formMessage" role="status" aria-live="polite"></p>
+    </form>
+
+    <a class="backLink" href="/">← Volver al inicio</a>
+  </main>
+  <script type="module" src="/js/feedback.js"></script>
+</body>
+</html>

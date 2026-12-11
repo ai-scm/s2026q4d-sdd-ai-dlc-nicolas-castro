@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro al taller</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Registro al taller</h1>
+    <p>Solo el nombre es obligatorio.</p>
+
+    <form id="registrationForm" novalidate>
+      <div class="field" data-field="name">
+        <label for="name">Nombre</label>
+        <input id="name" name="name" type="text" maxlength="100" required autocomplete="name"
+          aria-describedby="nameError">
+        <p class="fieldError" id="nameError"></p>
+      </div>
+
+      <div class="field" data-field="email">
+        <label for="email">Email <span class="optional">(opcional)</span></label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="email"
+          aria-describedby="emailError">
+        <p class="fieldError" id="emailError"></p>
+      </div>
+
+      <div class="field" data-field="role">
+        <label for="role">Rol <span class="optional">(opcional, p. ej. estudiante, docente)</span></label>
+        <input id="role" name="role" type="text" maxlength="100" aria-describedby="roleError">
+        <p class="fieldError" id="roleError"></p>
+      </div>
+
+      <button type="submit">Registrarme</button>
+      <p class="formMessage" role="status" aria-live="polite"></p>
+    </form>
+
+    <a class="backLink" href="/">← Volver al inicio</a>
+  </main>
+  <script type="module" src="/js/registro.js"></script>
+</body>
+</html>

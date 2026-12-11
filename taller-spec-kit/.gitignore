@@ -1,0 +1,15 @@
+# Datos del taller (nombres, emails, comentarios): nunca se versionan (FR-014)
+data/
+
+# Node
+node_modules/
+*.log
+.env*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
