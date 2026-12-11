@@ -8,11 +8,20 @@
 
 **Input**: User description: "App de registro y feedback para un taller. Historia 1: se registra con su nombre (email y rol opcionales). Historia 2: califica el taller 1-5 y deja un comentario opcional. No construyan login, edición/borrado, ni relación entre feedback y asistente."
 
+## Clarifications
+
+### Session 2026-12-11
+
+- Q: ¿La app debe mostrar los resultados recolectados o solo recolectar? → A: Solo recolectar; sin vista de resultados (los datos se leen desde los archivos).
+- Q: ¿Los archivos de datos (CSV) deben versionarse en git? → A: No; la carpeta de CSV se incluye en `.gitignore` y los archivos se crean automáticamente con su encabezado.
+- Q: ¿Los formularios van en la misma página o en páginas separadas? → A: Dos páginas separadas con su propio enlace (registro y feedback) más una página de inicio que enlaza a ambas.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Registrarse en el taller (Priority: P1)
 
-Una persona que asiste al taller abre la aplicación, escribe su nombre y, si quiere, su email y
+Una persona que asiste al taller abre la página de registro (desde su enlace directo o desde la
+página de inicio), escribe su nombre y, si quiere, su email y
 su rol (p. ej. "estudiante", "docente"), y envía el formulario. La aplicación confirma que quedó
 registrada.
 
@@ -37,7 +46,8 @@ que aparece la confirmación y que el registro queda guardado con los datos ingr
 
 ### User Story 2 - Calificar el taller (Priority: P2)
 
-Una persona abre el formulario de feedback, elige una calificación de 1 a 5 y, si quiere, escribe
+Una persona abre la página de feedback (desde su enlace directo o desde la página de inicio),
+elige una calificación de 1 a 5 y, si quiere, escribe
 un comentario. Al enviar, la aplicación confirma que el feedback fue recibido. El feedback es
 anónimo: no se vincula con ningún registro de asistente.
 
@@ -100,6 +110,12 @@ haberse registrado antes.
 - **FR-011**: El sistema MUST NOT incluir inicio de sesión, cuentas de usuario, edición ni borrado
   de registros o feedback.
 - **FR-012**: Ambos formularios MUST ser accesibles sin identificarse.
+- **FR-013**: El sistema MUST NOT ofrecer ninguna vista, listado, resumen ni exportación de
+  registros o feedback; solo recolecta datos.
+- **FR-014**: La carpeta donde se guardan los datos MUST estar excluida del control de versiones,
+  de modo que nombres, emails y comentarios nunca se publiquen en el repositorio.
+- **FR-015**: El registro y el feedback MUST estar en páginas separadas, cada una con su propio
+  enlace directo, y MUST existir una página de inicio con enlaces a ambas.
 
 ### Key Entities
 
@@ -129,8 +145,8 @@ haberse registrado antes.
 - El rol es texto libre opcional, no una lista cerrada.
 - No se impide el registro duplicado ni el feedback múltiple, ya que no hay identidad de usuario
   ni relación entre feedback y asistente.
-- Consultar, listar o exportar registros y feedback desde la aplicación queda fuera de alcance;
-  los datos se revisan directamente en el almacenamiento del repositorio.
+- Los datos se revisan directamente en los archivos locales de la carpeta de datos (ver FR-013
+  y FR-014); no se comparten a través del repositorio.
 - La interfaz está en español y se usa desde un navegador de escritorio o móvil.
 - Se aplican las reglas de la constitución del proyecto (persistencia solo-append, sin
   autenticación).
